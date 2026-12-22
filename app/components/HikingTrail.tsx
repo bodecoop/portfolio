@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
 import { TRAIL_DASH, TRAIL_PATH, TRAIL_VIEWBOX } from "@/app/data/trail";
@@ -52,6 +53,12 @@ function lengthAtDepth({ lengths, maxY, total }: Samples, y: number) {
  * first meets the footer, so the walk ends exactly where the visible trail does.
  */
 export default function HikingTrail() {
+  // The trail belongs to the home and About pages; project case studies show only the contour map.
+  const hidden = usePathname().startsWith("/projects");
+  return hidden ? null : <Trail />;
+}
+
+function Trail() {
   const svgRef = useRef<SVGSVGElement>(null);
   const trailRef = useRef<SVGPathElement>(null);
   const walkedRef = useRef<SVGPathElement>(null);
@@ -74,7 +81,7 @@ export default function HikingTrail() {
       const svgBox = svg.getBoundingClientRect();
       if (svgBox.width === 0) return; // hidden on small screens
       const scale = svgBox.width / TRAIL_VIEWBOX.width;
-      const endY = (footer.getBoundingClientRect().top - svgBox.top) / scale;
+      const endY = (footer.getBoundingClientRect().top - svgBox.top + 20) / scale;
       const scrollable = document.documentElement.scrollHeight - window.innerHeight;
       const progress = scrollable <= 0 ? 1 : Math.min(1, window.scrollY / scrollable / FINISH_AT);
 

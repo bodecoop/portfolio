@@ -4,6 +4,8 @@ import logo from "@/public/images/Personal Logo Light.png"
 
 import { links } from "@/app/data/site";
 
+import NavLink from "./NavLink";
+
 const nav = [
   { label: "About", href: links.about },
   { label: "LinkedIn", href: links.linkedin },
@@ -20,13 +22,9 @@ export default function Header() {
       </Link>
       <nav className="flex items-center gap-4">
         {nav.map(({ label, href }) => (
-          <Link
-            key={label}
-            href={href}
-            className="text-body text-black transition-colors hover:text-primary"
-          >
+          <NavLink key={label} href={href}>
             {label}
-          </Link>
+          </NavLink>
         ))}
       </nav>
     </header>

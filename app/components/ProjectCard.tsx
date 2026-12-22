@@ -16,11 +16,22 @@ import Tag from "./Tag";
 export default function ProjectCard({ project }: { project: Project }) {
   const { slug, title, tags, description, tint, phones } = project;
 
+  const cardClass =
+    "relative flex w-[612px] shrink-0 flex-col items-center gap-2.5 overflow-clip px-4 py-8 drop-shadow-card max-sm:[zoom:0.56]";
+
+  // A card without a slug ("Coming Soon") has no page yet: render it as a plain,
+  // non-interactive card (no link, no hover lift).
+  if (!slug) return <div className={cardClass}>{content()}</div>;
+
   return (
-    <Link
-      href={`/projects/${slug}`}
-      className="relative flex w-[612px] shrink-0 flex-col items-center gap-2.5 overflow-clip px-4 py-8 drop-shadow-card max-sm:[zoom:0.56]"
-    >
+    <Link href={`/projects/${slug}`} className={`group ${cardClass}`}>
+      {content()}
+    </Link>
+  );
+
+  function content() {
+    return (
+      <>
       <Image
         src={cardBackground}
         alt=""
@@ -29,10 +40,15 @@ export default function ProjectCard({ project }: { project: Project }) {
         height={1102}
       />
 
-      <div className="relative h-[338px] w-[580px] overflow-clip" style={{ backgroundColor: tint }}>
-        {phones?.map((phone, i) => (
-          <PhoneMockup key={i} phone={phone} alt={`${title} app screen ${i + 1}`} />
-        ))}
+      <div 
+        className="relative h-[338px] w-[580px] overflow-clip" 
+        style={{ backgroundColor: tint }}
+      >
+        <div className="absolute inset-0 transition-transform duration-300 group-hover:-translate-y-8">
+          {phones?.map((phone, i) => (
+            <PhoneMockup key={i} phone={phone} alt={`${title} app screen ${i + 1}`} />
+          ))}
+        </div>
         <CornerBrackets />
       </div>
 
@@ -46,6 +62,7 @@ export default function ProjectCard({ project }: { project: Project }) {
       </div>
 
       <p className="relative w-[580px] text-body text-black">{description}</p>
-    </Link>
-  );
+      </>
+    );
+  }
 }

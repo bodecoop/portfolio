@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { links } from "@/app/data/site";
+import { externalLinkProps, links } from "@/app/data/site";
 
 const columns = [
   {
@@ -27,11 +27,18 @@ export default function Footer() {
       {columns.map(({ heading, items }) => (
         <div key={heading} className="flex flex-col gap-2">
           <h2 className="text-white">{heading}</h2>
-          {items.map(({ label, href }) => (
-            <Link key={label} href={href} className="text-secondary">
-              {label}
-            </Link>
-          ))}
+          {items.map(({ label, href }) => {
+            const external = externalLinkProps(href);
+            return external ? (
+              <a key={label} href={href} {...external} className="text-secondary">
+                {label}
+              </a>
+            ) : (
+              <Link key={label} href={href} className="text-secondary">
+                {label}
+              </Link>
+            );
+          })}
         </div>
       ))}
     </footer>

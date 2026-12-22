@@ -11,7 +11,8 @@ export default function Home() {
         </p>
       </section>
 
-      <section className="flex flex-wrap items-center justify-center gap-8 p-4 sm:p-8">
+      {/* Grid of fixed 612px columns (as many as fit), centered as a block, so a lone card on the last row sits in the left column. */}
+      <section className="grid justify-center gap-8 p-4 sm:grid-cols-[repeat(auto-fill,612px)] sm:p-8">
         {projects.map((project) => (
           <ProjectCard key={project.slug} project={project} />
         ))}

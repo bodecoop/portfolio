@@ -1,36 +1,18 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bode Cooper — Portfolio
 
-## Getting Started
+My personal portfolio site, where I share my work in design and software along with a bit about who I am outside of it.
 
-First, run the development server:
+## About me
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Hi, I'm Bode Cooper! I'm a Computer Science student at the University of Michigan, also taking a minor in Entrepreneurship.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Growing up, I looked for ways to express myself creatively, and I kept coming back to the kinds of imaginative work that actually do something, making videos, creating games and writing code. And that's still how I see software. It's a perfect creative outlet, but one with a purpose.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+When I build something, I'm thinking about the people who will use it and how it might make a positive impact on their lives. I build for community, and that's what keeps me excited about engineering.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+I believe that making products with compassion, collaboration, and curiosity contributes towards making something meaningful to everyday people.
 
-## Learn More
+## Built with
 
-To learn more about Next.js, take a look at the following resources:
+[Next.js](https://nextjs.org), [React](https://react.dev), [TypeScript](https://www.typescriptlang.org) and [Tailwind CSS](https://tailwindcss.com), designed in [Figma](https://www.figma.com).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

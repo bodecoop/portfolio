@@ -27,8 +27,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         {/* Contour-map background: drawn at Figma's 1440px scale, stretching on wider screens. */}
+        {/* The tile is the map followed by its mirror image, so repeating it down long pages has no seams. */}
         {/* isolate: keeps the trail (-z-10) above this background but below the page content. */}
-        <div className="relative isolate flex flex-1 flex-col gap-2.5 overflow-clip bg-[url(/images/page-background.svg)] bg-size-[max(100%,1440px)_auto] bg-top bg-no-repeat">
+        <div className="relative isolate flex flex-1 flex-col gap-2.5 overflow-clip bg-[url(/images/page-background-tile.svg)] bg-size-[max(100%,1440px)_auto] bg-top bg-repeat-y">
           <HikingTrail />
           <Header />
           <main className="flex flex-1 flex-col gap-2.5">{children}</main>

@@ -11,6 +11,7 @@
   --color-primary-transparent: color-mix(in srgb, var(--color-primary) 30%, transparent);
   --color-secondary: #8c6a2e;
   --color-trail-dot: #2176f7; /* hiking trail position marker */
+  --color-card: #ffffff; /* card sheets: project cards, About page hobby cards */
 
   /* Background pattern lines */
   --color-contour: color-mix(in srgb, #2f5d46 10%, transparent);

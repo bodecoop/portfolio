@@ -34,6 +34,7 @@ export type Project = {
   phones?: [Phone, Phone, Phone];
 };
 
+const HEIGHT_OFFSET = 20
 const small = { frameWidth: 124, frameHeight: 254, screenWidth: 112.808, screenHeight: 246 };
 const large = { frameWidth: 152, frameHeight: 311.355, screenWidth: 138.281, screenHeight: 301.548 };
 
@@ -45,9 +46,9 @@ export const projects: Project[] = [
     description: "A social trip planner for sharing real adventures, and what they actually cost.",
     tint: "#ff154e4d",
     phones: [
-      { screen: kria3, ...small, frameX: -162, frameTop: 127, screenX: -161.6, screenTop: 131 },
-      { screen: kria2, ...large, frameX: 0, frameTop: 55, screenX: -0.73, screenTop: 59.9 },
-      { screen: kria1, ...small, frameX: 162, frameTop: 131, screenX: 162.4, screenTop: 135 },
+      { screen: kria3, ...small, frameX: -162, frameTop: 127 + HEIGHT_OFFSET, screenX: -161.6, screenTop: 131 + HEIGHT_OFFSET },
+      { screen: kria2, ...large, frameX: 0, frameTop: 55 + HEIGHT_OFFSET, screenX: -0.73, screenTop: 59.9 + HEIGHT_OFFSET },
+      { screen: kria1, ...small, frameX: 162, frameTop: 131 + HEIGHT_OFFSET, screenX: 162.4, screenTop: 135 + HEIGHT_OFFSET },
     ],
   },
   {
@@ -57,17 +58,17 @@ export const projects: Project[] = [
     description: "A study companion that turns lecture notes into scheduled review sessions.",
     tint: "#1082be4d",
     phones: [
-      { screen: secondWind3, ...small, frameX: -162, frameTop: 131, screenX: -161.6, screenTop: 135 },
+      { screen: secondWind3, ...small, frameX: -162, frameTop: 131 + HEIGHT_OFFSET, screenX: -161.6, screenTop: 135 + HEIGHT_OFFSET },
       {
         screen: secondWind2,
         ...large,
         frameX: 0,
-        frameTop: 61,
+        frameTop: 61 + HEIGHT_OFFSET,
         screenX: 0.14,
-        screenTop: 66,
+        screenTop: 66 + HEIGHT_OFFSET,
         screenCrop: { left: "-0.36%", top: "-1.83%", width: "100%", height: "101%" },
       },
-      { screen: secondWind1, ...small, frameX: 162, frameTop: 135, screenX: 162.4, screenTop: 139 },
+      { screen: secondWind1, ...small, frameX: 162, frameTop: 135 + HEIGHT_OFFSET, screenX: 162.4, screenTop: 139 + HEIGHT_OFFSET },
     ],
   },
   {
